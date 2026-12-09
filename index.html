@@ -74,6 +74,7 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#behance" class="nav-link">Proyectos</a>
         <a href="#reels" class="nav-link">Reels 9:16</a>
         <a href="#servicios" class="nav-link">Servicios</a>
         <a href="#proceso" class="nav-link">Proceso</a>
@@ -108,6 +109,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <nav class="mobile-nav-inner" aria-label="Navegación móvil">
+        <a href="#behance" class="mobile-link">Proyectos</a>
         <a href="#reels" class="mobile-link">Reels 9:16</a>
         <a href="#servicios" class="mobile-link">Servicios</a>
         <a href="#proceso" class="mobile-link">Proceso</a>
@@ -262,13 +264,41 @@
       </div>
     </div>
 
+    <!-- Real Published Behance Projects (@highway43) -->
+    <section class="section" id="behance" aria-labelledby="behance-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <span class="eyebrow">01 / PROYECTOS PUBLICADOS · BEHANCE @HIGHWAY43</span>
+            <h2 id="behance-heading" class="section-title">Trabajo Real, Showreel &amp; Campañas</h2>
+            <p class="section-desc">
+              Selección de proyectos reales de edición comercial, reels publicitarios, dirección audiovisual y sistemas visuales publicados en Behance. Abre cada caso aquí mismo sin salir de la página.
+            </p>
+          </div>
+          <div class="section-header-actions">
+            <a href="https://www.behance.net/highway43"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline">
+              <span>Ver perfil en Behance</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="behance-grid" id="behance-grid"></div>
+      </div>
+    </section>
+
     <!-- Interactive 9:16 Motion Styles Gallery -->
     <section class="section" id="reels" aria-labelledby="reels-heading">
       <div class="container">
         <div class="section-header reveal">
           <div class="section-header-copy">
-            <span class="eyebrow">01 / CATÁLOGO 9:16 INTERACTIVO</span>
-            <h2 id="reels-heading" class="section-title">Estilos de Motion &amp; Casos Reales</h2>
+            <span class="eyebrow">02 / LABORATORIO DE MOTION 9:16</span>
+            <h2 id="reels-heading" class="section-title">Estilos de Motion &amp; Casos 9:16</h2>
             <p class="section-desc">
               Explora nuestras piezas verticales listas para Instagram Reels, TikTok y YouTube Shorts. Haz clic en cualquier tarjeta para reproducir el video con audio broadcast aquí mismo.
             </p>
@@ -723,6 +753,30 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Lazy-Loaded Behance Case Study Modal -->
+  <div class="reel-modal behance-modal" id="behance-modal" role="dialog" aria-modal="true" aria-labelledby="behance-modal-title" hidden>
+    <div class="modal-backdrop" data-close-behance></div>
+    <div class="modal-dialog behance-modal-dialog">
+      <div class="behance-modal-header">
+        <div>
+          <span class="mono-tag behance-modal-tag" id="behance-modal-tag">BEHANCE · @HIGHWAY43</span>
+          <h2 class="behance-modal-title" id="behance-modal-title">Proyecto</h2>
+        </div>
+        <div class="behance-modal-actions">
+          <a href="#" id="behance-modal-ext" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            Abrir en Behance ↗
+          </a>
+          <button type="button" class="modal-close behance-close-inline" id="behance-modal-close" aria-label="Cerrar proyecto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="behance-modal-frame" id="behance-modal-frame"></div>
     </div>
   </div>
 

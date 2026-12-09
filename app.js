@@ -539,7 +539,148 @@
     items.forEach((el) => observer.observe(el));
   }
 
+  // Real Published Behance Projects (@highway43)
+  const BEHANCE_PROJECTS = [
+    {
+      behanceId: "246797387",
+      title: "Showreel 2026 — Video Editor para Marcas",
+      tag: "Showreel Oficial · 4K",
+      description:
+        "Compilado de edición rítmica, dirección de pacing, corrección de color y diseño sonoro para marcas y creadores.",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/6e67cc246797387.Y3JvcCw5MjAsNzIwLDAsMA.png",
+      url: "https://www.behance.net/gallery/246797387/Showreel-2026-Video-Editor-para-Marcas-y-Social-Media"
+    },
+    {
+      behanceId: "201723559",
+      title: "Reels de Alto Impacto — IG & TikTok",
+      tag: "9:16 Vertical · Retención",
+      description:
+        "Hooks dinámicos en los primeros 2 segundos, subtítulos cinéticos y B-roll contextual calibrado para alcance orgánico.",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/b52bc2201723559.Y3JvcCwxODQxLDE0NDAsMzYwLDA.png",
+      url: "https://www.behance.net/gallery/201723559/Reels-de-Alto-Impacto-Edicion-para-Instagram-y-TikTok"
+    },
+    {
+      behanceId: "201723443",
+      title: "Reel Publicitario — Marca y Alcance",
+      tag: "Spot Comercial · Paid Ads",
+      description:
+        "Producción y corte enfocados en posicionamiento comercial, recordación visual y conversión para campañas de Meta Ads.",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/d3dc17201723443.Y3JvcCwxODQxLDE0NDAsMzYwLDA.png",
+      url: "https://www.behance.net/gallery/201723443/Reel-Publicitario-para-Redes-Sociales-Marca-y-Alcance"
+    },
+    {
+      behanceId: "193091129",
+      title: "Reel Promocional — Visibilidad de Marca",
+      tag: "Promocional · Conversión",
+      description:
+        "Estructura narrativa ágil con llamado a la acción diseñada para maximizar retención orgánica y ventas.",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/f82e42193091129.Y3JvcCwxODQxLDE0NDAsMzYwLDA.png",
+      url: "https://www.behance.net/gallery/193091129/project"
+    },
+    {
+      behanceId: "193086305",
+      title: "Reel Highlights — Edición & VFX",
+      tag: "VFX · Motion · Pacing",
+      description:
+        "Montaje cinemático con motion graphics integrados, corrección cromática y diseño sonoro envolvente.",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/99b7dc193086305.Y3JvcCwxODQxLDE0NDAsMzYwLDA.png",
+      url: "https://www.behance.net/gallery/193086305/project"
+    },
+    {
+      behanceId: "193273925",
+      title: "Diseño para Redes — Sistema de Marca",
+      tag: "Branding · Social Media",
+      description:
+        "Identidad visual, carruseles editoriales y sistema gráfico coherente para feeds de marca de alto nivel.",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/ae9088193273925.Y3JvcCwxODQxLDE0NDAsMzYwLDA.png",
+      url: "https://www.behance.net/gallery/193273925/Diseno-para-Redes-Sociales-Piezas-Visuales-para-Marca"
+    }
+  ];
+
+  const behanceGridEl = document.getElementById("behance-grid");
+  const behanceModalEl = document.getElementById("behance-modal");
+  const behanceModalFrame = document.getElementById("behance-modal-frame");
+  const behanceModalTitle = document.getElementById("behance-modal-title");
+  const behanceModalTag = document.getElementById("behance-modal-tag");
+  const behanceModalExt = document.getElementById("behance-modal-ext");
+  const behanceModalClose = document.getElementById("behance-modal-close");
+
+  function openBehanceModal(project) {
+    if (!behanceModalEl || !behanceModalFrame) return;
+    if (behanceModalTitle) behanceModalTitle.textContent = project.title;
+    if (behanceModalTag) behanceModalTag.textContent = `BEHANCE · ${project.tag.toUpperCase()}`;
+    if (behanceModalExt) behanceModalExt.href = project.url;
+
+    behanceModalFrame.innerHTML = "";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.behance.net/embed/project/${project.behanceId}?ilo0=1`;
+    iframe.title = project.title;
+    iframe.allowFullscreen = true;
+    iframe.loading = "eager";
+    behanceModalFrame.appendChild(iframe);
+
+    behanceModalEl.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeBehanceModal() {
+    if (!behanceModalEl || behanceModalEl.hidden) return;
+    behanceModalEl.hidden = true;
+    if (behanceModalFrame) behanceModalFrame.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  function renderBehanceProjects() {
+    if (!behanceGridEl) return;
+    behanceGridEl.innerHTML = "";
+    BEHANCE_PROJECTS.forEach((proj, idx) => {
+      const card = document.createElement("article");
+      card.className = "behance-card";
+      card.innerHTML = `
+        <button type="button" class="behance-cover-btn" data-open-behance="${idx}" aria-label="Ver proyecto ${proj.title}">
+          <img src="${proj.cover}" alt="${proj.title}" class="behance-cover" loading="lazy">
+          <div class="behance-cover-scrim" aria-hidden="true"></div>
+          <span class="behance-tag">${proj.tag}</span>
+          <span class="behance-open-pill">Ver caso aquí</span>
+        </button>
+        <div class="behance-card-body">
+          <h3 class="behance-card-title">${proj.title}</h3>
+          <p class="behance-card-desc">${proj.description}</p>
+          <div class="behance-card-links">
+            <button type="button" class="text-btn" data-open-behance="${idx}">Abrir vista previa</button>
+            <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="text-btn">Behance ↗</a>
+          </div>
+        </div>
+      `;
+      behanceGridEl.appendChild(card);
+    });
+
+    behanceGridEl.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-behance]");
+      if (!trigger) return;
+      const idx = Number(trigger.getAttribute("data-open-behance"));
+      if (BEHANCE_PROJECTS[idx]) openBehanceModal(BEHANCE_PROJECTS[idx]);
+    });
+  }
+
+  if (behanceModalClose) behanceModalClose.addEventListener("click", closeBehanceModal);
+  if (behanceModalEl) {
+    behanceModalEl.addEventListener("click", (e) => {
+      if (e.target.hasAttribute("data-close-behance")) closeBehanceModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeBehanceModal();
+  });
+
   // Init
+  renderBehanceProjects();
   syncFilterCounts();
   renderGallery("all");
   initScrollReveal();
