@@ -1,0 +1,546 @@
+/**
+ * Highway 43 / Dreamscape Productions — Oscar Lugo Portfolio
+ * Zero-dependency interactive layer: 9:16 Reels Gallery, Lazy Drive Modal,
+ * Category Filters, Currency Switcher, Mobile Nav, and Formspree Handler.
+ */
+
+(() => {
+  "use strict";
+
+  const WHATSAPP_BASE = "https://wa.me/573011822651";
+
+  /** @type {Array<{id: string, title: string, shortTag: string, categories: string[], primaryLabel: string, featured?: boolean, theme: string, description: string, useCase: string, specs: string}>} */
+  const REELS_DATA = [
+    {
+      id: "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz",
+      title: "Medidas Radicales v2",
+      shortTag: "Caso Real · Cliente",
+      categories: ["caso-real", "marca-viral"],
+      primaryLabel: "Caso Real",
+      featured: true,
+      theme: "theme-client",
+      description:
+        "Edición real para cliente con narrativa de alto ritmo, subtítulos cinéticos diseñados para retención en los primeros 3 segundos y mezcla de audio broadcast.",
+      useCase: "Creadores de contenido, marcas personales, lanzamientos y anuncios de alto impacto.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1YQkeGC_e24wmeLRZjqSMyC-GAFo2h6P3",
+      title: "Vox Explainer Pro Audio",
+      shortTag: "Documental & Datos",
+      categories: ["editorial-vox"],
+      primaryLabel: "Editorial & Vox",
+      theme: "theme-vox",
+      description:
+        "Narrativa visual estilo periodismo digital y mini-documental: recortes editoriales, gráficos explicativos animados y foley orgánico bajo cama musical.",
+      useCase: "Divulgación, ensayo visual, YouTube Shorts educativos y storytelling de marca.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1B19WRwBerpByvoU_zYaF4kB7a_sfLZz-",
+      title: "Liquid Glass Spatial",
+      shortTag: "UI Espacial 2026",
+      categories: ["tendencias-2026"],
+      primaryLabel: "Tendencias 2026",
+      theme: "theme-liquid",
+      description:
+        "Estética de cristal líquido y profundidad espacial inspirada en interfaces de nueva generación, con reflejos suaves y diseño sonoro ambiental.",
+      useCase: "Apps, productos digitales premium, tecnología de consumo y lanzamientos modernos.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1Q1TuoqGAuBSBC4pdaoIa7fr6J51wUvTB",
+      title: "Neo-Brutalist Acid",
+      shortTag: "Alto Contraste",
+      categories: ["tendencias-2026", "experimental"],
+      primaryLabel: "Tendencias 2026",
+      theme: "theme-brutalist",
+      description:
+        "Tipografía brutalista, cuadrículas crudas y acentos ácidos con ritmo percusivo agresivo diseñado para frenar el scroll al instante.",
+      useCase: "Streetwear, festivales, estudios creativos, música y marcas disruptivas.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "183TRRJhwCu9xbpX38KLXyUHl3HZQBoQA",
+      title: "Risograph Zine Print",
+      shortTag: "Textura Editorial",
+      categories: ["editorial-vox", "experimental"],
+      primaryLabel: "Editorial & Vox",
+      theme: "theme-riso",
+      description:
+        "Estética de imprenta risográfica con tramas de semitono, grano analógico, capas de papel real y atmósfera musical cálida lo-fi.",
+      useCase: "Cultura, editoriales independientes, moda, cafés de especialidad y arte.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1NkuUjrEd1ddbOdvkxtC8WpTW8-k7eyk9",
+      title: "Editorial Luxury Serif",
+      shortTag: "Alta Gama",
+      categories: ["editorial-vox", "tendencias-2026"],
+      primaryLabel: "Editorial & Vox",
+      theme: "theme-luxury",
+      description:
+        "Composición minimalista con tipografía serif de revista, respiración visual controlada y banda sonora cinematográfica refinada.",
+      useCase: "Bienes raíces de lujo, hospitalidad, moda, arquitectura y marcas boutique.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1Q29hwpl0WGWx9K-Zp2JNd7ICk4DMAhiL",
+      title: "Infinite Zoom Portal",
+      shortTag: "Transición Continua",
+      categories: ["experimental", "tendencias-2026"],
+      primaryLabel: "Experimental",
+      theme: "theme-zoom",
+      description:
+        "Recorrido hipnótico de zoom continuo a través de portales gráficos encadenados, perfecto para mantener la retención hasta el último segundo.",
+      useCase: "Hooks virales, intros de marca, campañas creativas y reels de alto impacto visual.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1rCo09LYoI3Ebx30PtmWem-c3cGGe2_q_",
+      title: "Cobalt Glow Kinetic Text",
+      shortTag: "Tipografía Cinética",
+      categories: ["marca-viral"],
+      primaryLabel: "Marca Personal & Viral",
+      theme: "theme-cobalt",
+      description:
+        "Tipografía cinética de lectura inmediata con luminiscencia azul cobalto sobre negro profundo, sincronizada al golpe de cada frase clave.",
+      useCase: "Clips de podcast, marca personal, conferencias y anuncios de respuesta directa.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1dN44u83whVZHOuKZrzEb0aBV8SvQSlAc",
+      title: "Corporate Executive",
+      shortTag: "B2B & Liderazgo",
+      categories: ["corporativo-saas"],
+      primaryLabel: "Corporativo & SaaS",
+      theme: "theme-corporate",
+      description:
+        "Diseño limpio y sobrio orientado a ejecutivos y empresas B2B: jerarquía clara, tarjetas de métricas y ritmo confiable sin ruido visual.",
+      useCase: "LinkedIn Video, reportes anuales, consultoras y posicionamiento de fundadores.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "127G_5H1QrNKKvug5w8pXKJYga8zf2NLa",
+      title: "Dark Finance Doc",
+      shortTag: "Finanzas & Análisis",
+      categories: ["editorial-vox", "corporativo-saas"],
+      primaryLabel: "Editorial & Vox",
+      theme: "theme-finance",
+      description:
+        "Estilo documental financiero en clave oscura con gráficas animadas, indicadores de mercado y tensión narrativa profesional.",
+      useCase: "Fintech, creadores de finanzas e inversión, análisis de negocios y economía.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1uiH0QXJzkTUiut5TLbgVHsvuO36HDFyF",
+      title: "Viral UI Widget",
+      shortTag: "Notificaciones & Social",
+      categories: ["marca-viral"],
+      primaryLabel: "Marca Personal & Viral",
+      theme: "theme-widget",
+      description:
+        "Tarjetas de interfaz, notificaciones y widgets animados con física elástica que ilustran resultados, métricas y testimonios en tiempo real.",
+      useCase: "E-commerce, infoproductos, casos de éxito y anuncios en Meta/TikTok Ads.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "1diUcf9K6MW7KEe83Wa2ivHnIDQkpDoxC",
+      title: "SaaS Tech Launch",
+      shortTag: "Producto & Startup",
+      categories: ["corporativo-saas"],
+      primaryLabel: "Corporativo & SaaS",
+      theme: "theme-saas",
+      description:
+        "Presentación ágil de software y startups: demostración de interfaz, propuesta de valor en bloques claros y transiciones tecnológicas precisas.",
+      useCase: "Lanzamientos en Product Hunt, startups SaaS, plataformas IA y demos móviles.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    }
+  ];
+
+  // State
+  let activeFilter = "all";
+  let filteredReels = [...REELS_DATA];
+  let activeModalIndex = 0;
+
+  // DOM References
+  const gridEl = document.getElementById("reels-grid");
+  const filterButtons = document.querySelectorAll(".filter-pill");
+  const modalEl = document.getElementById("reel-modal");
+  const modalPlayerFrame = document.getElementById("modal-player-frame");
+  const modalBadges = document.getElementById("modal-badges");
+  const modalTitle = document.getElementById("modal-title");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalUseCase = document.getElementById("modal-usecase");
+  const modalSpecs = document.getElementById("modal-specs");
+  const modalWaCta = document.getElementById("modal-wa-cta");
+  const modalDriveLink = document.getElementById("modal-drive-link");
+  const modalCounter = document.getElementById("modal-counter");
+  const modalCloseBtn = document.getElementById("modal-close");
+  const modalPrevBtn = document.getElementById("modal-prev");
+  const modalNextBtn = document.getElementById("modal-next");
+
+  const heroStage = document.getElementById("hero-stage");
+  const heroPlayBtn = document.getElementById("hero-play-btn");
+  const heroModalBtn = document.getElementById("hero-modal-btn");
+
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  const currencyButtons = document.querySelectorAll(".currency-btn");
+  const contactForm = document.getElementById("contact-form");
+  const formStatus = document.getElementById("form-status");
+  const formSubmitBtn = document.getElementById("form-submit-btn");
+  const yearEl = document.getElementById("year");
+
+  const LOCAL_THUMBS = {
+    "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz": "thumbs/medidas-radicales-v2.jpg",
+    "1YQkeGC_e24wmeLRZjqSMyC-GAFo2h6P3": "thumbs/vox-explainer.jpg",
+    "1B19WRwBerpByvoU_zYaF4kB7a_sfLZz-": "thumbs/liquid-glass.jpg",
+    "1Q1TuoqGAuBSBC4pdaoIa7fr6J51wUvTB": "thumbs/neo-brutalist.jpg",
+    "183TRRJhwCu9xbpX38KLXyUHl3HZQBoQA": "thumbs/risograph-zine.jpg",
+    "1NkuUjrEd1ddbOdvkxtC8WpTW8-k7eyk9": "thumbs/editorial-luxury.jpg",
+    "1Q29hwpl0WGWx9K-Zp2JNd7ICk4DMAhiL": "thumbs/infinite-zoom.jpg",
+    "1rCo09LYoI3Ebx30PtmWem-c3cGGe2_q_": "thumbs/cobalt-glow.jpg",
+    "1dN44u83whVZHOuKZrzEb0aBV8SvQSlAc": "thumbs/corporate-executive.jpg",
+    "127G_5H1QrNKKvug5w8pXKJYga8zf2NLa": "thumbs/dark-finance.jpg",
+    "1uiH0QXJzkTUiut5TLbgVHsvuO36HDFyF": "thumbs/viral-ui-widget.jpg",
+    "1diUcf9K6MW7KEe83Wa2ivHnIDQkpDoxC": "thumbs/saas-tech-launch.jpg"
+  };
+
+  // Helpers
+  const getDrivePreviewUrl = (id) => `https://drive.google.com/file/d/${id}/preview`;
+  const getDriveViewUrl = (id) => `https://drive.google.com/file/d/${id}/view`;
+  const getDriveThumbUrl = (id) => LOCAL_THUMBS[id] || `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+  const padIndex = (num) => String(num).padStart(2, "0");
+
+  // Update footer year
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // Compute accurate counts on filter pills
+  function syncFilterCounts() {
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const cat = el.getAttribute("data-count");
+      if (cat === "all") {
+        el.textContent = String(REELS_DATA.length);
+      } else {
+        const count = REELS_DATA.filter((item) => item.categories.includes(cat)).length;
+        el.textContent = String(count);
+      }
+    });
+  }
+
+  // Render 9:16 Gallery Cards
+  function renderGallery(filter) {
+    if (!gridEl) return;
+    activeFilter = filter;
+    filteredReels =
+      filter === "all"
+        ? [...REELS_DATA]
+        : REELS_DATA.filter((item) => item.categories.includes(filter));
+
+    gridEl.innerHTML = "";
+
+    filteredReels.forEach((reel, idx) => {
+      const card = document.createElement("article");
+      card.className = "reel-card";
+
+      const badgeClass = reel.featured ? "reel-cat-pill is-featured" : "reel-cat-pill";
+
+      card.innerHTML = `
+        <button type="button" class="reel-poster-btn" data-open-reel="${idx}" aria-label="Reproducir ${reel.title}">
+          <div class="reel-art-bg ${reel.theme}" aria-hidden="true"></div>
+          <img
+            src="${getDriveThumbUrl(reel.id)}"
+            alt="Vista previa 9:16 de ${reel.title}"
+            class="reel-thumb"
+            loading="lazy"
+            onerror="this.style.display='none'">
+          <div class="reel-scrim" aria-hidden="true"></div>
+          <div class="reel-top-row">
+            <span class="reel-index">${padIndex(idx + 1)}</span>
+            <span class="${badgeClass}">${reel.primaryLabel}</span>
+          </div>
+          <span class="reel-play-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+          </span>
+          <div class="reel-overlay-info">
+            <h3 class="reel-title">${reel.title}</h3>
+            <p class="reel-subtitle">${reel.description}</p>
+          </div>
+        </button>
+        <div class="reel-card-footer">
+          <span class="mono-tag">${reel.shortTag}</span>
+          <button type="button" class="text-btn reel-open-link" data-open-reel="${idx}">
+            Ver Reel ▶
+          </button>
+        </div>
+      `;
+
+      gridEl.appendChild(card);
+    });
+  }
+
+  // Filter pill click handling
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter") || "all";
+      filterButtons.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle("is-active", isSelected);
+        b.setAttribute("aria-selected", String(isSelected));
+      });
+      renderGallery(filter);
+    });
+  });
+
+  // Delegate clicks on gallery cards to open modal
+  if (gridEl) {
+    gridEl.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-open-reel]");
+      if (!trigger) return;
+      const idx = Number(trigger.getAttribute("data-open-reel"));
+      if (!Number.isNaN(idx)) {
+        openModal(idx);
+      }
+    });
+  }
+
+  // Hero Stage Inline Player + Fullscreen Modal Trigger
+  if (heroPlayBtn && heroStage) {
+    heroPlayBtn.addEventListener("click", () => {
+      const driveId = heroStage.getAttribute("data-drive-id");
+      if (!driveId) return;
+      heroStage.innerHTML = `
+        <iframe
+          src="${getDrivePreviewUrl(driveId)}"
+          title="Medidas Radicales v2 — Reproductor de Google Drive"
+          allow="autoplay; fullscreen"
+          allowfullscreen>
+        </iframe>
+      `;
+    });
+  }
+
+  if (heroModalBtn) {
+    heroModalBtn.addEventListener("click", () => {
+      // Reset to all if needed so Medidas Radicales v2 is guaranteed at index 0
+      const existingIdx = filteredReels.findIndex(
+        (r) => r.id === "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz"
+      );
+      if (existingIdx >= 0) {
+        openModal(existingIdx);
+      } else {
+        filteredReels = [...REELS_DATA];
+        openModal(0);
+      }
+    });
+  }
+
+  // Modal Logic (Lazy-loaded iframe, cleaned up on close)
+  function populateModal(index) {
+    const total = filteredReels.length;
+    if (total === 0) return;
+    activeModalIndex = ((index % total) + total) % total;
+    const reel = filteredReels[activeModalIndex];
+
+    if (modalPlayerFrame) {
+      modalPlayerFrame.innerHTML = `
+        <iframe
+          src="${getDrivePreviewUrl(reel.id)}"
+          title="${reel.title} — Vista previa 9:16"
+          allow="autoplay; fullscreen"
+          allowfullscreen>
+        </iframe>
+      `;
+    }
+
+    if (modalBadges) {
+      modalBadges.innerHTML = `
+        <span class="badge ${reel.featured ? "badge-crimson" : ""}">${reel.primaryLabel}</span>
+        <span class="badge">${reel.shortTag}</span>
+      `;
+    }
+
+    if (modalTitle) modalTitle.textContent = reel.title;
+    if (modalDesc) modalDesc.textContent = reel.description;
+    if (modalUseCase) modalUseCase.textContent = reel.useCase;
+    if (modalSpecs) modalSpecs.textContent = reel.specs;
+
+    if (modalWaCta) {
+      const waText = encodeURIComponent(
+        `Hola Oscar, quiero cotizar un Reel estilo ${reel.title}`
+      );
+      modalWaCta.href = `${WHATSAPP_BASE}?text=${waText}`;
+    }
+
+    if (modalDriveLink) {
+      modalDriveLink.href = getDriveViewUrl(reel.id);
+    }
+
+    if (modalCounter) {
+      modalCounter.textContent = `${padIndex(activeModalIndex + 1)} / ${padIndex(total)}`;
+    }
+  }
+
+  function openModal(index) {
+    if (!modalEl) return;
+    populateModal(index);
+    modalEl.hidden = false;
+    document.body.classList.add("modal-open");
+    if (modalCloseBtn) modalCloseBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    document.body.classList.remove("modal-open");
+    // Unload iframe so audio/video playback stops immediately
+    if (modalPlayerFrame) {
+      modalPlayerFrame.innerHTML = "";
+    }
+  }
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener("click", closeModal);
+  }
+
+  if (modalEl) {
+    modalEl.addEventListener("click", (event) => {
+      if (event.target.hasAttribute("data-close-modal")) {
+        closeModal();
+      }
+    });
+  }
+
+  if (modalPrevBtn) {
+    modalPrevBtn.addEventListener("click", () => populateModal(activeModalIndex - 1));
+  }
+
+  if (modalNextBtn) {
+    modalNextBtn.addEventListener("click", () => populateModal(activeModalIndex + 1));
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (modalEl && !modalEl.hidden) {
+      if (event.key === "Escape") {
+        closeModal();
+      } else if (event.key === "ArrowLeft") {
+        populateModal(activeModalIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        populateModal(activeModalIndex + 1);
+      }
+      return;
+    }
+
+    if (event.key === "Escape" && mobileNav && !mobileNav.hidden) {
+      toggleMobileMenu(false);
+    }
+  });
+
+  // Mobile Navigation Drawer
+  function toggleMobileMenu(forceState) {
+    if (!menuToggle || !mobileNav) return;
+    const isExpanded =
+      typeof forceState === "boolean"
+        ? forceState
+        : menuToggle.getAttribute("aria-expanded") !== "true";
+    menuToggle.setAttribute("aria-expanded", String(isExpanded));
+    mobileNav.hidden = !isExpanded;
+  }
+
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener("click", () => toggleMobileMenu());
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => toggleMobileMenu(false));
+    });
+  }
+
+  // Services USD / COP Currency Switcher
+  currencyButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const currency = btn.getAttribute("data-currency") || "USD";
+      const key = currency.toLowerCase();
+
+      currencyButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      document.querySelectorAll(".price-value, .price-alt").forEach((el) => {
+        const nextVal = el.getAttribute(`data-${key}`);
+        if (nextVal) el.textContent = nextVal;
+      });
+    });
+  });
+
+  // Formspree Progressive Submission
+  if (contactForm && formStatus && formSubmitBtn) {
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const originalText = formSubmitBtn.textContent;
+      formSubmitBtn.disabled = true;
+      formSubmitBtn.textContent = "Enviando...";
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          contactForm.reset();
+          formStatus.className = "form-status is-success";
+          formStatus.textContent =
+            "¡Mensaje enviado! Te responderé en menos de 24 horas.";
+        } else {
+          formStatus.className = "form-status is-error";
+          formStatus.textContent =
+            "No se pudo enviar el formulario. Intenta de nuevo o escríbeme por WhatsApp.";
+        }
+      } catch (_err) {
+        formStatus.className = "form-status is-error";
+        formStatus.textContent =
+          "Error de conexión. Puedes escribirme directamente por WhatsApp o correo.";
+      } finally {
+        formSubmitBtn.disabled = false;
+        formSubmitBtn.textContent = originalText;
+      }
+    });
+  }
+
+  // Scroll Reveal with IntersectionObserver
+  function initScrollReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  // Init
+  syncFilterCounts();
+  renderGallery("all");
+  initScrollReveal();
+})();
