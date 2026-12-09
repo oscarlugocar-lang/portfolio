@@ -207,10 +207,26 @@
     "1diUcf9K6MW7KEe83Wa2ivHnIDQkpDoxC": "thumbs/saas-tech-launch.jpg"
   };
 
+  const LOCAL_VIDEOS = {
+    "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz": "videos/medidas-radicales-v2.mp4",
+    "1YQkeGC_e24wmeLRZjqSMyC-GAFo2h6P3": "videos/vox-explainer.mp4",
+    "1B19WRwBerpByvoU_zYaF4kB7a_sfLZz-": "videos/liquid-glass.mp4",
+    "1Q1TuoqGAuBSBC4pdaoIa7fr6J51wUvTB": "videos/neo-brutalist.mp4",
+    "183TRRJhwCu9xbpX38KLXyUHl3HZQBoQA": "videos/risograph-zine.mp4",
+    "1NkuUjrEd1ddbOdvkxtC8WpTW8-k7eyk9": "videos/editorial-luxury.mp4",
+    "1Q29hwpl0WGWx9K-Zp2JNd7ICk4DMAhiL": "videos/infinite-zoom.mp4",
+    "1rCo09LYoI3Ebx30PtmWem-c3cGGe2_q_": "videos/cobalt-glow.mp4",
+    "1dN44u83whVZHOuKZrzEb0aBV8SvQSlAc": "videos/corporate-executive.mp4",
+    "127G_5H1QrNKKvug5w8pXKJYga8zf2NLa": "videos/dark-finance.mp4",
+    "1uiH0QXJzkTUiut5TLbgVHsvuO36HDFyF": "videos/viral-ui-widget.mp4",
+    "1diUcf9K6MW7KEe83Wa2ivHnIDQkpDoxC": "videos/saas-tech-launch.mp4"
+  };
+
   // Helpers
   const getDrivePreviewUrl = (id) => `https://drive.google.com/file/d/${id}/preview`;
   const getDriveViewUrl = (id) => `https://drive.google.com/file/d/${id}/view`;
   const getDriveThumbUrl = (id) => LOCAL_THUMBS[id] || `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+  const getLocalVideoUrl = (id) => LOCAL_VIDEOS[id] || "";
   const padIndex = (num) => String(num).padStart(2, "0");
 
   // Update footer year
@@ -309,19 +325,34 @@
     });
   }
 
-  // Hero Stage Inline Player + Fullscreen Modal Trigger
+  // Hero Stage Inline Native HTML5 Player + Fullscreen Modal Trigger
   if (heroPlayBtn && heroStage) {
     heroPlayBtn.addEventListener("click", () => {
       const driveId = heroStage.getAttribute("data-drive-id");
       if (!driveId) return;
-      heroStage.innerHTML = `
-        <iframe
-          src="${getDrivePreviewUrl(driveId)}"
-          title="Medidas Radicales v2 — Reproductor de Google Drive"
-          allow="autoplay; fullscreen"
-          allowfullscreen>
-        </iframe>
-      `;
+      const localSrc = getLocalVideoUrl(driveId);
+      if (localSrc) {
+        heroStage.innerHTML = `
+          <video
+            class="native-reel-video"
+            src="${localSrc}"
+            poster="${getDriveThumbUrl(driveId)}"
+            controls
+            autoplay
+            playsinline
+            preload="auto">
+          </video>
+        `;
+      } else {
+        heroStage.innerHTML = `
+          <iframe
+            src="${getDrivePreviewUrl(driveId)}"
+            title="Medidas Radicales v2 — Reproductor de Google Drive"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        `;
+      }
     });
   }
 
@@ -348,14 +379,30 @@
     const reel = filteredReels[activeModalIndex];
 
     if (modalPlayerFrame) {
-      modalPlayerFrame.innerHTML = `
-        <iframe
-          src="${getDrivePreviewUrl(reel.id)}"
-          title="${reel.title} — Vista previa 9:16"
-          allow="autoplay; fullscreen"
-          allowfullscreen>
-        </iframe>
-      `;
+      const localSrc = getLocalVideoUrl(reel.id);
+      if (localSrc) {
+        modalPlayerFrame.innerHTML = `
+          <video
+            class="native-reel-video"
+            src="${localSrc}"
+            poster="${getDriveThumbUrl(reel.id)}"
+            controls
+            autoplay
+            playsinline
+            loop
+            preload="auto">
+          </video>
+        `;
+      } else {
+        modalPlayerFrame.innerHTML = `
+          <iframe
+            src="${getDrivePreviewUrl(reel.id)}"
+            title="${reel.title} — Vista previa 9:16"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        `;
+      }
     }
 
     if (modalBadges) {
