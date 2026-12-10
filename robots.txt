@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oscarlugocar-lang.github.io/portfolio/sitemap.xml

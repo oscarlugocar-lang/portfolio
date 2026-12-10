@@ -2006,3 +2006,71 @@ code {
   background: #050506;
   border-radius: inherit;
 }
+
+/* === Bilingual ES/EN Toggle & Direct CV Pills === */
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(245, 245, 240, 0.85);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  border-color: #D60001;
+  background: rgba(214, 0, 1, 0.12);
+}
+
+.lang-toggle-btn .lang-active {
+  color: #F5F5F0;
+  font-weight: 600;
+}
+
+.lang-toggle-btn .lang-inactive {
+  color: rgba(245, 245, 240, 0.42);
+}
+
+.cv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.cv-bar-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(245, 245, 240, 0.55);
+  margin-right: 4px;
+}
+
+.cv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(245, 245, 240, 0.85);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.cv-pill:hover {
+  border-color: #D60001;
+  color: #FFFFFF;
+  background: rgba(214, 0, 1, 0.15);
+}
