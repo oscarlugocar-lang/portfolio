@@ -17,7 +17,6 @@
       shortTag: "Caso Real · Cliente",
       categories: ["caso-real", "marca-viral"],
       primaryLabel: "Caso Real",
-      featured: true,
       theme: "theme-client",
       description:
         "Edición real para cliente con narrativa de alto ritmo, subtítulos cinéticos diseñados para retención en los primeros 3 segundos y mezcla de audio broadcast.",
@@ -102,6 +101,7 @@
       shortTag: "Tipografía Cinética",
       categories: ["marca-viral"],
       primaryLabel: "Marca Personal & Viral",
+      featured: true,
       theme: "theme-cobalt",
       description:
         "Tipografía cinética de lectura inmediata con luminiscencia azul cobalto sobre negro profundo, sincronizada al golpe de cada frase clave.",
@@ -347,7 +347,7 @@
         heroStage.innerHTML = `
           <iframe
             src="${getDrivePreviewUrl(driveId)}"
-            title="Medidas Radicales v2 — Reproductor de Google Drive"
+            title="Cobalt Glow Kinetic Text — Reproductor de Google Drive"
             allow="autoplay; fullscreen"
             allowfullscreen>
           </iframe>
@@ -358,15 +358,16 @@
 
   if (heroModalBtn) {
     heroModalBtn.addEventListener("click", () => {
-      // Reset to all if needed so Medidas Radicales v2 is guaranteed at index 0
+      const heroId = (heroStage && heroStage.getAttribute("data-drive-id")) || "1rCo09LYoI3Ebx30PtmWem-c3cGGe2_q_";
       const existingIdx = filteredReels.findIndex(
-        (r) => r.id === "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz"
+        (r) => r.id === heroId
       );
       if (existingIdx >= 0) {
         openModal(existingIdx);
       } else {
         filteredReels = [...REELS_DATA];
-        openModal(0);
+        const idx = filteredReels.findIndex((r) => r.id === heroId);
+        openModal(idx >= 0 ? idx : 0);
       }
     });
   }
