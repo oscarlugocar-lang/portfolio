@@ -12,6 +12,42 @@
   /** @type {Array<{id: string, title: string, shortTag: string, categories: string[], primaryLabel: string, featured?: boolean, theme: string, description: string, useCase: string, specs: string}>} */
   const REELS_DATA = [
     {
+      id: "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5",
+      title: "Showreel 2026 — Marcas & Social",
+      shortTag: "Showreel · Behance",
+      categories: ["caso-real", "marca-viral"],
+      primaryLabel: "Caso Real",
+      theme: "theme-cobalt",
+      description:
+        "Compilado oficial 2026 con ediciones comerciales, ritmo de pauta y piezas para redes sociales producidas para marcas y creadores.",
+      useCase: "Agencias, marcas personales, campañas de lanzamiento y dirección audiovisual.",
+      specs: "Showreel 2026 · Reproducción Instantánea · Drive"
+    },
+    {
+      id: "1ld5-fdZpOsnDgsPZeaj37GuBQIKPd_A9",
+      title: "Reels de Alto Impacto (IG & TikTok)",
+      shortTag: "Caso Real · Social",
+      categories: ["caso-real", "marca-viral"],
+      primaryLabel: "Caso Real",
+      theme: "theme-client",
+      description:
+        "Edición vertical enfocada en retención desde los primeros 3 segundos, cortes dinámicos y diseño sonoro para Instagram y TikTok.",
+      useCase: "Creadores de contenido, marcas de consumo y crecimiento orgánico.",
+      specs: "9:16 · Reproducción Instantánea · Drive"
+    },
+    {
+      id: "1AGfbyW2ITxNjdnuEQ2vWV6K-RAxjJy5L",
+      title: "Reel Publicitario — Marca y Alcance",
+      shortTag: "Paid Ads · Marca",
+      categories: ["caso-real", "corporativo-saas"],
+      primaryLabel: "Caso Real",
+      theme: "theme-saas",
+      description:
+        "Pieza publicitaria diseñada para pauta en redes sociales, combinando narrativa visual directa, ritmo comercial y llamado a la acción.",
+      useCase: "Meta Ads, TikTok Ads, lanzamientos de producto y posicionamiento.",
+      specs: "Social Ads · Reproducción Instantánea · Drive"
+    },
+    {
       id: "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz",
       title: "Medidas Radicales v2",
       shortTag: "Caso Real · Cliente",
@@ -193,6 +229,9 @@
   const yearEl = document.getElementById("year");
 
   const LOCAL_THUMBS = {
+    "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5": "thumbs/showreel-2026.jpg",
+    "1ld5-fdZpOsnDgsPZeaj37GuBQIKPd_A9": "thumbs/reels-alto-impacto.jpg",
+    "1AGfbyW2ITxNjdnuEQ2vWV6K-RAxjJy5L": "thumbs/reel-publicitario.jpg",
     "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz": "thumbs/medidas-radicales-v2.jpg",
     "1YQkeGC_e24wmeLRZjqSMyC-GAFo2h6P3": "thumbs/vox-explainer.jpg",
     "1B19WRwBerpByvoU_zYaF4kB7a_sfLZz-": "thumbs/liquid-glass.jpg",
@@ -208,6 +247,9 @@
   };
 
   const LOCAL_VIDEOS = {
+    "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5": "videos/behance/246797387.mp4",
+    "1ld5-fdZpOsnDgsPZeaj37GuBQIKPd_A9": "videos/behance/201723559.mp4",
+    "1AGfbyW2ITxNjdnuEQ2vWV6K-RAxjJy5L": "videos/behance/201723443.mp4",
     "1iRIvK8CdVUKznhVpUjI8WuRxU1tfDNzz": "videos/medidas-radicales-v2.mp4",
     "1YQkeGC_e24wmeLRZjqSMyC-GAFo2h6P3": "videos/vox-explainer.mp4",
     "1B19WRwBerpByvoU_zYaF4kB7a_sfLZz-": "videos/liquid-glass.mp4",
