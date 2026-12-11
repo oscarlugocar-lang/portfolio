@@ -659,6 +659,12 @@
   const behanceModalExt = document.getElementById("behance-modal-ext");
   const behanceModalClose = document.getElementById("behance-modal-close");
 
+  const BEHANCE_LOCAL_VIDEOS = {
+    "246797387": "videos/behance/246797387.mp4",
+    "201723559": "videos/behance/201723559.mp4",
+    "201723443": "videos/behance/201723443.mp4"
+  };
+
   function openBehanceModal(project) {
     if (!behanceModalEl || !behanceModalFrame) return;
     if (behanceModalTitle) behanceModalTitle.textContent = project.title;
@@ -666,12 +672,28 @@
     if (behanceModalExt) behanceModalExt.href = project.url;
 
     behanceModalFrame.innerHTML = "";
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.behance.net/embed/project/${project.behanceId}?ilo0=1`;
-    iframe.title = project.title;
-    iframe.allowFullscreen = true;
-    iframe.loading = "eager";
-    behanceModalFrame.appendChild(iframe);
+    const localVideo = BEHANCE_LOCAL_VIDEOS[project.behanceId];
+    if (localVideo) {
+      behanceModalFrame.innerHTML = `
+        <video
+          class="native-reel-video"
+          src="${localVideo}"
+          poster="${project.cover}"
+          controls
+          autoplay
+          playsinline
+          preload="auto"
+          style="width:100%;height:100%;object-fit:contain;background:#000;">
+        </video>
+      `;
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.behance.net/embed/project/${project.behanceId}?ilo0=1`;
+      iframe.title = project.title;
+      iframe.allowFullscreen = true;
+      iframe.loading = "eager";
+      behanceModalFrame.appendChild(iframe);
+    }
 
     behanceModalEl.hidden = false;
     document.body.style.overflow = "hidden";
