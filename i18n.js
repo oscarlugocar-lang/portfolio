@@ -1,4 +1,4 @@
-/* Bilingual ES / EN switcher for Highway 43 — Oscar Lugo Portfolio */
+/* Bilingual ES / EN switcher for Highway 34 — Oscar Lugo Portfolio */
 (function () {
   const TRANSLATIONS = {
     en: {
@@ -12,7 +12,7 @@
       "nav.cta": "Book / Quote",
       "hero.status": "AVAILABLE FREELANCE · BOGOTÁ (EST) · REMOTE WORLDWIDE",
       "hero.title": 'Agency-grade Reels, Paid Ads &amp; AI Video that <span class="text-accent">retain</span> and convert.',
-      "hero.lead": 'I\'m <strong>Oscar Lugo</strong> (Highway 43 / Dreamscape Productions). I turn raw footage and AI workflows (Runway, Kling, ElevenLabs, Remotion) into high-retention 9:16 Reels, Meta/TikTok Ads, and broadcast-ready motion graphics at <code>-14 LUFS</code>.',
+      "hero.lead": 'I\'m <strong>Oscar Lugo</strong> (Highway 34 / Dreamscape Productions). I turn raw footage and AI workflows (Runway, Kling, ElevenLabs, Remotion) into high-retention 9:16 Reels, Meta/TikTok Ads, and broadcast-ready motion graphics at <code>-14 LUFS</code>.',
       "hero.cta1": "Watch 9:16 Reels",
       "hero.cta2": "Email / Hire Me",
       "hero.cta3": "WhatsApp",
