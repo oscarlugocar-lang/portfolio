@@ -38,6 +38,19 @@
       specs: "9:16 · 1080×1920 · 12fps Look B · Audio -14 LUFS"
     },
     {
+      id: "local-saas-ai-launch-en",
+      title: "SaaS & AI Product Launch (EN)",
+      shortTag: "English · US/EU SaaS",
+      categories: ["corporativo-saas", "tendencias-2026"],
+      primaryLabel: "SaaS · English",
+      featured: true,
+      theme: "theme-saas",
+      description:
+        "Launch-grade 9:16 tech commercial in US English: obsidian frosted bento grids, live +318% conversion chart, guided bezier cursor click ripple, -14 LUFS waveform meter, and studio voiceover.",
+      useCase: "US/EU startups, Product Hunt launches, Paid Social Ads in English, and B2B SaaS demos.",
+      specs: "9:16 · 1080×1920 · US English VO · Audio -14 LUFS"
+    },
+    {
       id: "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5",
       title: "Showreel 2026 — Marcas & Social",
       shortTag: "Showreel · Behance",
@@ -317,6 +330,7 @@
   const LOCAL_THUMBS = {
     "local-sizzle-showreel-2026": "thumbs/sizzle-showreel-2026.jpg",
     "local-doc-collage-3s": "thumbs/doc-collage-3s.jpg",
+    "local-saas-ai-launch-en": "thumbs/saas-ai-launch-en.jpg",
     "local-kinetic-swiss": "thumbs/kinetic-swiss.jpg",
     "local-retro-vhs-crt": "thumbs/retro-vhs-crt.jpg",
     "local-surreal-puppetry": "thumbs/surreal-puppetry.jpg",
@@ -342,6 +356,7 @@
   const LOCAL_VIDEOS = {
     "local-sizzle-showreel-2026": "videos/sizzle-showreel-2026.mp4",
     "local-doc-collage-3s": "videos/doc-collage-3s.mp4",
+    "local-saas-ai-launch-en": "videos/saas-ai-launch-en.mp4",
     "local-kinetic-swiss": "videos/kinetic-swiss.mp4",
     "local-retro-vhs-crt": "videos/retro-vhs-crt.mp4",
     "local-surreal-puppetry": "videos/surreal-puppetry.mp4",

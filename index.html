@@ -81,7 +81,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Highway 34 — Oscar Lugo, inicio">
-        <span class="brand-mark" aria-hidden="true">43</span>
+        <span class="brand-mark" aria-hidden="true">34</span>
         <span class="brand-text">
           <span class="brand-name">Highway 34</span>
           <span class="brand-sub">OSCAR LUGO · DREAMSCAPE</span>
@@ -89,9 +89,10 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#reels" class="nav-link" data-i18n="nav.projects">Proyectos</a>
         <a href="#reels" class="nav-link" data-i18n="nav.reels">Reels 9:16</a>
+        <a href="#antes-despues" class="nav-link" data-i18n="nav.beforeAfter">Antes / Después</a>
         <a href="#servicios" class="nav-link" data-i18n="nav.services">Servicios</a>
+        <a href="#cotizador" class="nav-link" data-i18n="nav.quote">Cotizador</a>
         <a href="#proceso" class="nav-link" data-i18n="nav.process">Proceso</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="sobre-mi.html" class="nav-link" data-i18n="nav.about">Sobre mí</a>
@@ -103,7 +104,7 @@
           <span class="lang-active">ES</span> / <span class="lang-inactive">EN</span>
         </button>
 
-        <a href="#contacto" class="btn btn-primary btn-sm">
+        <a href="#cotizador" class="btn btn-primary btn-sm">
           <span data-i18n="nav.cta">Cotizar</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M7 17L17 7M17 7H8M17 7V16"/>
@@ -125,9 +126,10 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <nav class="mobile-nav-inner" aria-label="Navegación móvil">
-        <a href="#reels" class="mobile-link" data-i18n="nav.projects">Proyectos</a>
         <a href="#reels" class="mobile-link" data-i18n="nav.reels">Reels 9:16</a>
+        <a href="#antes-despues" class="mobile-link" data-i18n="nav.beforeAfter">Antes / Después</a>
         <a href="#servicios" class="mobile-link" data-i18n="nav.services">Servicios</a>
+        <a href="#cotizador" class="mobile-link" data-i18n="nav.quote">Cotizador</a>
         <a href="#proceso" class="mobile-link" data-i18n="nav.process">Proceso</a>
         <a href="#faq" class="mobile-link" data-i18n="nav.faq">FAQ</a>
         <a href="#contacto" class="mobile-link">Contacto</a>
@@ -246,16 +248,16 @@
               </button>
 
               <div class="stage-hud-bottom">
-                <p class="stage-kicker">SHOWREEL 2026 · 14 ESTILOS</p>
-                <h2 class="stage-title">Sizzle Reel Oficial</h2>
-                <p class="stage-caption">Documentary Collage, Cobalt Glow, Liquid Glass, Vox y más en 28 segundos.</p>
+                <p class="stage-kicker" data-i18n="hero.stageKicker">SHOWREEL 2026 · 14 ESTILOS</p>
+                <h2 class="stage-title" data-i18n="hero.stageTitle">Sizzle Reel Oficial</h2>
+                <p class="stage-caption" data-i18n="hero.stageCaption">Documentary Collage, Cobalt Glow, Liquid Glass, Vox y más en 28 segundos.</p>
               </div>
             </div>
           </div>
 
           <div class="stage-meta-bottom">
-            <button type="button" class="text-btn" id="hero-modal-btn">Abrir en pantalla completa</button>
-            <a href="#antes-despues" class="text-btn">
+            <button type="button" class="text-btn" id="hero-modal-btn" data-i18n="hero.fullscreen">Abrir en pantalla completa</button>
+            <a href="#antes-despues" class="text-btn" data-i18n="hero.jumpBa">
               Ver Antes vs. Después ↓
             </a>
           </div>
@@ -370,16 +372,16 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-header-copy">
-            <span class="eyebrow">TRANSFORMACIÓN REAL · ANTES VS. DESPUÉS</span>
-            <h2 id="ba-heading" class="section-title">De cámara cruda a pieza de alta retención</h2>
-            <p class="section-desc">
+            <span class="eyebrow" data-i18n="ba.eyebrow">TRANSFORMACIÓN REAL · ANTES VS. DESPUÉS</span>
+            <h2 id="ba-heading" class="section-title" data-i18n="ba.title">De cámara cruda a pieza de alta retención</h2>
+            <p class="section-desc" data-i18n="ba.desc">
               Alterna en vivo entre el clip original sin editar y la edición final <strong>Cobalt Glow Premium</strong> en el mismo segundo exacto, o míralos lado a lado.
             </p>
           </div>
           <div class="ba-mode-switch" role="group" aria-label="Modo de comparación">
-            <button type="button" class="ba-mode-btn is-active" data-ba-mode="after">Edición Final</button>
-            <button type="button" class="ba-mode-btn" data-ba-mode="before">Crudo Original</button>
-            <button type="button" class="ba-mode-btn" data-ba-mode="split">Lado a Lado</button>
+            <button type="button" class="ba-mode-btn is-active" data-ba-mode="after" data-i18n="ba.btnAfter">Edición Final</button>
+            <button type="button" class="ba-mode-btn" data-ba-mode="before" data-i18n="ba.btnBefore">Crudo Original</button>
+            <button type="button" class="ba-mode-btn" data-ba-mode="split" data-i18n="ba.btnSplit">Lado a Lado</button>
           </div>
         </div>
 
@@ -387,36 +389,61 @@
           <div class="ba-stage-col">
             <div class="ba-videos-grid">
               <div class="ba-video-card ba-card-before">
-                <span class="ba-pill ba-pill-raw">ANTES · CRUDO ORIGINAL</span>
+                <span class="ba-pill ba-pill-raw" data-i18n="ba.pillRaw">ANTES · CRUDO ORIGINAL</span>
                 <video id="ba-video-before" src="videos/ba-before-raw.mp4" playsinline loop preload="metadata" controls></video>
               </div>
               <div class="ba-video-card ba-card-after">
-                <span class="ba-pill ba-pill-final">DESPUÉS · COBALT GLOW PREMIUM</span>
+                <span class="ba-pill ba-pill-final" data-i18n="ba.pillFinal">DESPUÉS · COBALT GLOW PREMIUM</span>
                 <video id="ba-video-after" src="videos/ba-after-cobalt.mp4" playsinline loop preload="metadata" controls></video>
               </div>
             </div>
             <div class="ba-quick-bar">
-              <button type="button" class="btn btn-primary" id="ba-sync-play">▶ Reproducir / Pausar</button>
-              <button type="button" class="btn btn-outline" id="ba-instant-flip">⇄ Cambiar Crudo / Final en vivo</button>
+              <button type="button" class="btn btn-primary" id="ba-sync-play" data-i18n="ba.playBtn">▶ Reproducir / Pausar</button>
+              <button type="button" class="btn btn-outline" id="ba-instant-flip" data-i18n="ba.flipBtn">⇄ Cambiar Crudo / Final en vivo</button>
             </div>
           </div>
 
           <aside class="ba-breakdown">
-            <span class="mono-tag">QUÉ SE TRANSFORMÓ EN 18.6 SEGUNDOS</span>
-            <h3>El mismo discurso. 10× más autoridad visual.</h3>
+            <span class="mono-tag" data-i18n="ba.sideTag">QUÉ SE TRANSFORMÓ EN 18.6 SEGUNDOS</span>
+            <h3 data-i18n="ba.sideTitle">El mismo discurso. 10× más autoridad visual.</h3>
             <ul class="ba-list">
-              <li><strong>Subtítulos Cinéticos Blur-to-Sharp:</strong> Palabra por palabra sincronizada al milisegundo con jerarquía de palabras clave en brillo cobalto.</li>
-              <li><strong>Tarjetas KPI &amp; B-Roll 3D:</strong> Contador animado <code>+2,000,000</code> + abanico interactivo de 3 tarjetas de cristal cobalto que se elevan al nombrar cada plataforma.</li>
-              <li><strong>Transiciones Whip-Pan &amp; Ritmo:</strong> Cortes cinéticos con desenfoque direccional y foco volumétrico sobre el cierre.</li>
-              <li><strong>Master de Audio Broadcast:</strong> Voz limpia con EQ editorial, cama ambiental ducked a <code>-22 LUFS</code> y Foley orgánico masterizado a <code>-14 LUFS</code>.</li>
+              <li data-i18n="ba.li1"><strong>Subtítulos Cinéticos Blur-to-Sharp:</strong> Palabra por palabra sincronizada al milisegundo con jerarquía de palabras clave en brillo cobalto.</li>
+              <li data-i18n="ba.li2"><strong>Tarjetas KPI &amp; B-Roll 3D:</strong> Contador animado <code>+2,000,000</code> + abanico interactivo de 3 tarjetas de cristal cobalto que se elevan al nombrar cada plataforma.</li>
+              <li data-i18n="ba.li3"><strong>Transiciones Whip-Pan &amp; Ritmo:</strong> Cortes cinéticos con desenfoque direccional y foco volumétrico sobre el cierre.</li>
+              <li data-i18n="ba.li4"><strong>Master de Audio Broadcast:</strong> Voz limpia con EQ editorial, cama ambiental ducked a <code>-22 LUFS</code> y Foley orgánico masterizado a <code>-14 LUFS</code>.</li>
             </ul>
             <a href="https://wa.me/573011822651?text=Hola%20Oscar,%20vi%20el%20Antes%20vs.%20Despu%C3%A9s%20en%20tu%20portafolio%20y%20quiero%20ese%20nivel%20de%20edici%C3%B3n%20para%20mis%20videos"
                target="_blank"
                rel="noopener noreferrer"
-               class="btn btn-primary btn-full">
+               class="btn btn-primary btn-full"
+               data-i18n="ba.cta">
               Quiero esta transformación en mis videos ↗
             </a>
           </aside>
+        </div>
+
+        <!-- Production Stack & Proof Strip -->
+        <div class="stack-strip reveal" id="stack">
+          <div class="stack-card">
+            <span class="mono-tag">01 · MOTION ENGINE</span>
+            <h4 data-i18n="stack.c1t">Remotion 4 + HyperFrames</h4>
+            <p data-i18n="stack.c1d">Animación determinística cuadro a cuadro con física de resortes, GSAP y 3D CSS para escalar estilos de agencia.</p>
+          </div>
+          <div class="stack-card">
+            <span class="mono-tag">02 · BROADCAST AUDIO</span>
+            <h4 data-i18n="stack.c2t">Master -14 LUFS Real</h4>
+            <p data-i18n="stack.c2d">Voz con EQ editorial, música con ducking automático y Foley orgánico ecualizado sin picos ni saturación.</p>
+          </div>
+          <div class="stack-card">
+            <span class="mono-tag">03 · AI WORKFLOWS</span>
+            <h4 data-i18n="stack.c3t">Runway · Kling · ElevenLabs</h4>
+            <p data-i18n="stack.c3d">Integración de activos generativos, rotoscopia limpia y dirección visual híbrida para campañas en ES y EN.</p>
+          </div>
+          <div class="stack-card">
+            <span class="mono-tag">04 · TIMEZONE &amp; SPEED</span>
+            <h4 data-i18n="stack.c4t">Entrega 48–72h (US EST)</h4>
+            <p data-i18n="stack.c4d">Operación remota desde Bogotá en horario US EST/CST con control de calidad en 3 gates antes de entregar.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -528,16 +555,16 @@
         <div class="quote-box reveal" id="cotizador">
           <div class="quote-head">
             <div>
-              <span class="mono-tag">COTIZADOR RÁPIDO · USD / COP</span>
-              <h3>Calcula tu pack de Reels al instante</h3>
-              <p>Ajusta volumen, nivel de motion y velocidad de entrega. Te genera el estimado y abre tu resumen listo en WhatsApp.</p>
+              <span class="mono-tag" data-i18n="quote.tag">COTIZADOR RÁPIDO · USD / COP</span>
+              <h3 data-i18n="quote.title">Calcula tu pack de Reels al instante</h3>
+              <p data-i18n="quote.desc">Ajusta volumen, nivel de motion y velocidad de entrega. Te genera el estimado y abre tu resumen listo en WhatsApp.</p>
             </div>
           </div>
 
           <div class="quote-grid">
             <div class="quote-controls">
               <div class="quote-field">
-                <label class="quote-label">1. ¿Cuántos Reels necesitas?</label>
+                <label class="quote-label" data-i18n="quote.q1">1. ¿Cuántos Reels necesitas?</label>
                 <div class="quote-pills" data-quote-group="qty">
                   <button type="button" class="quote-pill" data-val="1">1 Reel</button>
                   <button type="button" class="quote-pill" data-val="4">4 Reels</button>
@@ -548,19 +575,19 @@
               </div>
 
               <div class="quote-field">
-                <label class="quote-label">2. Nivel de Edición &amp; Motion</label>
+                <label class="quote-label" data-i18n="quote.q2">2. Nivel de Edición &amp; Motion</label>
                 <div class="quote-pills" data-quote-group="tier">
-                  <button type="button" class="quote-pill" data-val="esencial">Esencial &amp; Retención</button>
-                  <button type="button" class="quote-pill is-active" data-val="premium">Marca Personal Premium (Cobalt / UI)</button>
-                  <button type="button" class="quote-pill" data-val="collage">Documentary Collage / Agencia</button>
+                  <button type="button" class="quote-pill" data-val="esencial" data-i18n="quote.t1">Esencial &amp; Retención</button>
+                  <button type="button" class="quote-pill is-active" data-val="premium" data-i18n="quote.t2">Marca Personal Premium (Cobalt / UI)</button>
+                  <button type="button" class="quote-pill" data-val="collage" data-i18n="quote.t3">Documentary Collage / Agencia</button>
                 </div>
               </div>
 
               <div class="quote-field">
-                <label class="quote-label">3. Tiempo de entrega</label>
+                <label class="quote-label" data-i18n="quote.q3">3. Tiempo de entrega</label>
                 <div class="quote-pills" data-quote-group="speed">
-                  <button type="button" class="quote-pill is-active" data-val="standard">Estándar (48–72h)</button>
-                  <button type="button" class="quote-pill" data-val="express">Express 24h (+25%)</button>
+                  <button type="button" class="quote-pill is-active" data-val="standard" data-i18n="quote.s1">Estándar (48–72h)</button>
+                  <button type="button" class="quote-pill" data-val="express" data-i18n="quote.s2">Express 24h (+25%)</button>
                 </div>
               </div>
             </div>
@@ -574,7 +601,8 @@
                  href="https://wa.me/573011822651"
                  target="_blank"
                  rel="noopener noreferrer"
-                 class="btn btn-primary btn-full">
+                 class="btn btn-primary btn-full"
+                 data-i18n="quote.cta">
                 Enviar cotización por WhatsApp ↗
               </a>
             </div>
@@ -767,7 +795,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#top" class="brand">
-          <span class="brand-mark" aria-hidden="true">43</span>
+          <span class="brand-mark" aria-hidden="true">34</span>
           <span class="brand-text">
             <span class="brand-name">Highway 34</span>
             <span class="brand-sub">DREAMSCAPE PRODUCTIONS</span>
