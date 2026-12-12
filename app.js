@@ -52,8 +52,8 @@
     },
     {
       id: "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5",
-      title: "Showreel 2026 — Marcas & Social",
-      shortTag: "Showreel · Behance",
+      title: "Compilado Comercial · Marcas (Behance)",
+      shortTag: "Comercial · Behance",
       categories: ["caso-real", "marca-viral"],
       primaryLabel: "Caso Real",
       theme: "theme-cobalt",
@@ -436,22 +436,50 @@
             <span class="${badgeClass}">${reel.primaryLabel}</span>
           </div>
           <span class="reel-play-badge" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M8 5.14v14l11-7-11-7z"/>
             </svg>
           </span>
-          <div class="reel-overlay-info">
-            <h3 class="reel-title">${reel.title}</h3>
-            <p class="reel-subtitle">${reel.description}</p>
-          </div>
         </button>
         <div class="reel-card-footer">
-          <span class="mono-tag">${reel.shortTag}</span>
-          <button type="button" class="text-btn reel-open-link" data-open-reel="${idx}">
-            Ver Reel ▶
-          </button>
+          <div class="reel-editorial-title">${reel.title}</div>
+          <div class="reel-editorial-meta">
+            <span class="mono-tag">${reel.shortTag}</span>
+            <button type="button" class="text-btn reel-open-link" data-open-reel="${idx}">Ver ↗</button>
+          </div>
         </div>
       `;
+
+      // Silent Hover-Play Video Preview on desktop
+      const localSrc = getLocalVideoUrl(reel.id);
+      if (localSrc && window.matchMedia("(hover: hover)").matches) {
+        const posterBtn = card.querySelector(".reel-poster-btn");
+        let hoverVid = null;
+        posterBtn.addEventListener("pointerenter", () => {
+          if (hoverVid) return;
+          hoverVid = document.createElement("video");
+          hoverVid.className = "reel-hover-video";
+          hoverVid.src = localSrc;
+          hoverVid.muted = true;
+          hoverVid.loop = true;
+          hoverVid.playsInline = true;
+          hoverVid.preload = "auto";
+          posterBtn.appendChild(hoverVid);
+          hoverVid.play().then(() => {
+            card.classList.add("is-playing-hover");
+          }).catch(() => {});
+        });
+        posterBtn.addEventListener("pointerleave", () => {
+          card.classList.remove("is-playing-hover");
+          if (hoverVid) {
+            hoverVid.pause();
+            hoverVid.removeAttribute("src");
+            hoverVid.load();
+            hoverVid.remove();
+            hoverVid = null;
+          }
+        });
+      }
 
       gridEl.appendChild(card);
     });
@@ -995,7 +1023,7 @@
   const quoteRoot = document.getElementById("cotizador");
   if (quoteRoot) {
     const state = { qty: 8, tier: "premium", speed: "standard" };
-    const UNIT_USD = { esencial: 55, premium: 75, collage: 110 };
+    const UNIT_USD = { esencial: 40, premium: 65, collage: 95 };
     const TIER_LABELS = {
       esencial: "Esencial & Retención",
       premium: "Marca Personal Premium (Cobalt / UI)",
