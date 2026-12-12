@@ -12,6 +12,32 @@
   /** @type {Array<{id: string, title: string, shortTag: string, categories: string[], primaryLabel: string, featured?: boolean, theme: string, description: string, useCase: string, specs: string}>} */
   const REELS_DATA = [
     {
+      id: "local-sizzle-showreel-2026",
+      title: "Sizzle Showreel 2026 (14 Estilos)",
+      shortTag: "Showreel · 28s",
+      categories: ["caso-real", "tendencias-2026"],
+      primaryLabel: "Showreel 2026",
+      featured: true,
+      theme: "theme-client",
+      description:
+        "Montaje explosivo de 28 segundos con los mejores cortes de 14 estilos de motion graphics: Documentary Collage, Cobalt Glow, Liquid Glass, Neo-Brutalist, Vox, Dark Finance, SaaS y más.",
+      useCase: "Carta de presentación inmediata para agencias, marcas personales y empresas buscando dirección visual de alto impacto.",
+      specs: "9:16 · 1080×1920 · 28s · Audio -14 LUFS"
+    },
+    {
+      id: "local-doc-collage-3s",
+      title: "Psicología de los 3 Segundos",
+      shortTag: "Documentary Collage · 12fps",
+      categories: ["editorial-vox", "marca-viral"],
+      primaryLabel: "Editorial & Vox",
+      featured: true,
+      theme: "theme-vox",
+      description:
+        "Collage documental mixed-media a 12fps (Look B Parchment): props físicos con peso real, papel rasgado pixel-exact, lupa de latón 1:1, mano siguiendo trazo de tinta, voz en español y mezcla broadcast.",
+      useCase: "Mini-documentales virales, storytelling de marca personal, ensayos visuales y YouTube Shorts de máxima retención.",
+      specs: "9:16 · 1080×1920 · 12fps Look B · Audio -14 LUFS"
+    },
+    {
       id: "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5",
       title: "Showreel 2026 — Marcas & Social",
       shortTag: "Showreel · Behance",
@@ -191,6 +217,66 @@
         "Presentación ágil de software y startups: demostración de interfaz, propuesta de valor en bloques claros y transiciones tecnológicas precisas.",
       useCase: "Lanzamientos en Product Hunt, startups SaaS, plataformas IA y demos móviles.",
       specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "local-kinetic-swiss",
+      title: "Kinetic Swiss Type",
+      shortTag: "Tipografía Suiza",
+      categories: ["editorial-vox", "tendencias-2026"],
+      primaryLabel: "Editorial & Vox",
+      theme: "theme-corporate",
+      description:
+        "Diseño tipográfico suizo de alto impacto: retículas arquitectónicas visibles, blanco/negro puro + acento cobalto e inversiones de polaridad percusivas.",
+      useCase: "Estudios de arquitectura, agencias de diseño, manifiestos de marca y promos minimalistas.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "local-retro-vhs-crt",
+      title: "Retro VHS / Analog CRT",
+      shortTag: "90s · Y2K Analógico",
+      categories: ["experimental"],
+      primaryLabel: "Experimental",
+      theme: "theme-brutalist",
+      description:
+        "Textura analógica auténtica de tubo CRT y cinta VHS con scanlines de fósforo, separación cromática RGB, OSD de cámara y glitches de tracking en transiciones.",
+      useCase: "Lanzamientos musicales, streetwear, cultura urbana, moda Y2K y teasers retro.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "local-surreal-puppetry",
+      title: "Surreal Cutout Puppetry",
+      shortTag: "Stop-Motion 10fps",
+      categories: ["experimental", "editorial-vox"],
+      primaryLabel: "Experimental",
+      theme: "theme-riso",
+      description:
+        "Collage surrealista cuadro a cuadro a 10fps sobre papel milimetrado desgastado, recortes fotográficos monocromáticos, acentos mostaza y física de marioneta mecánica.",
+      useCase: "Piezas artísticas, cultura, narrativa conceptual y hooks visuales imposibles de ignorar.",
+      specs: "9:16 · 1080×1920 · 10fps · Audio -14 LUFS"
+    },
+    {
+      id: "local-viral-kinetic-doodle",
+      title: "Viral Kinetic Doodle",
+      shortTag: "Subtítulos + Doodles",
+      categories: ["marca-viral"],
+      primaryLabel: "Marca Personal & Viral",
+      theme: "theme-cobalt",
+      description:
+        "Subtítulos virales palabra por palabra con píldoras de color elásticas combinadas con flechas, círculos y rayos dibujados a mano a 12fps.",
+      useCase: "Creadores de contenido, TikTok/Reels educativos, coaches y anuncios de retención rápida.",
+      specs: "9:16 · 1080×1920 · Audio -14 LUFS"
+    },
+    {
+      id: "local-simple-motion-promo",
+      title: "Simple Motion Promo (16:9)",
+      shortTag: "Opener Horizontal 16:9",
+      categories: ["corporativo-saas", "tendencias-2026"],
+      primaryLabel: "Corporativo & SaaS",
+      theme: "theme-saas",
+      description:
+        "Opener e intro horizontal 16:9 de altísimo contraste con cortinas de bloque de color, tipografía geométrica en máscara y ritmo staccato.",
+      useCase: "Intros de YouTube, aperturas de eventos, presentaciones corporativas y teasers de producto 16:9.",
+      specs: "16:9 · 1920×1080 · Audio -14 LUFS"
     }
   ];
 
@@ -229,6 +315,13 @@
   const yearEl = document.getElementById("year");
 
   const LOCAL_THUMBS = {
+    "local-sizzle-showreel-2026": "thumbs/sizzle-showreel-2026.jpg",
+    "local-doc-collage-3s": "thumbs/doc-collage-3s.jpg",
+    "local-kinetic-swiss": "thumbs/kinetic-swiss.jpg",
+    "local-retro-vhs-crt": "thumbs/retro-vhs-crt.jpg",
+    "local-surreal-puppetry": "thumbs/surreal-puppetry.jpg",
+    "local-viral-kinetic-doodle": "thumbs/viral-kinetic-doodle.jpg",
+    "local-simple-motion-promo": "thumbs/simple-motion-promo.jpg",
     "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5": "thumbs/showreel-2026.jpg",
     "1ld5-fdZpOsnDgsPZeaj37GuBQIKPd_A9": "thumbs/reels-alto-impacto.jpg",
     "1AGfbyW2ITxNjdnuEQ2vWV6K-RAxjJy5L": "thumbs/reel-publicitario.jpg",
@@ -247,6 +340,13 @@
   };
 
   const LOCAL_VIDEOS = {
+    "local-sizzle-showreel-2026": "videos/sizzle-showreel-2026.mp4",
+    "local-doc-collage-3s": "videos/doc-collage-3s.mp4",
+    "local-kinetic-swiss": "videos/kinetic-swiss.mp4",
+    "local-retro-vhs-crt": "videos/retro-vhs-crt.mp4",
+    "local-surreal-puppetry": "videos/surreal-puppetry.mp4",
+    "local-viral-kinetic-doodle": "videos/viral-kinetic-doodle.mp4",
+    "local-simple-motion-promo": "videos/simple-motion-promo.mp4",
     "1vAs2M6HSlSNil1B7xYeOkBrsTMOb79i5": "videos/behance/246797387.mp4",
     "1ld5-fdZpOsnDgsPZeaj37GuBQIKPd_A9": "videos/behance/201723559.mp4",
     "1AGfbyW2ITxNjdnuEQ2vWV6K-RAxjJy5L": "videos/behance/201723443.mp4",
@@ -468,7 +568,11 @@
     }
 
     if (modalDriveLink) {
-      modalDriveLink.href = getDriveViewUrl(reel.id);
+      const isLocalOnly = reel.id.startsWith("local-");
+      modalDriveLink.style.display = isLocalOnly ? "none" : "";
+      if (!isLocalOnly) {
+        modalDriveLink.href = getDriveViewUrl(reel.id);
+      }
     }
 
     if (modalCounter) {
@@ -790,6 +894,146 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeBehanceModal();
   });
+
+  // Interactive Before vs. After Comparator
+  const baRoot = document.getElementById("ba-root");
+  const baBeforeVid = document.getElementById("ba-video-before");
+  const baAfterVid = document.getElementById("ba-video-after");
+  const baModeBtns = document.querySelectorAll("[data-ba-mode]");
+  const baSyncPlayBtn = document.getElementById("ba-sync-play");
+  const baInstantFlipBtn = document.getElementById("ba-instant-flip");
+
+  if (baRoot && baBeforeVid && baAfterVid) {
+    let baMode = "after";
+
+    const setBaMode = (nextMode) => {
+      const prevMode = baMode;
+      const wasPlaying = !baAfterVid.paused || !baBeforeVid.paused;
+      const syncTime = prevMode === "before" ? baBeforeVid.currentTime : baAfterVid.currentTime;
+      baMode = nextMode;
+      baRoot.setAttribute("data-mode", nextMode);
+      baModeBtns.forEach((b) =>
+        b.classList.toggle("is-active", b.getAttribute("data-ba-mode") === nextMode)
+      );
+
+      if (nextMode === "after") {
+        baBeforeVid.pause();
+        baAfterVid.currentTime = syncTime;
+        baAfterVid.muted = false;
+        if (wasPlaying) baAfterVid.play().catch(() => {});
+      } else if (nextMode === "before") {
+        baAfterVid.pause();
+        baBeforeVid.currentTime = syncTime;
+        baBeforeVid.muted = false;
+        if (wasPlaying) baBeforeVid.play().catch(() => {});
+      } else {
+        baBeforeVid.currentTime = syncTime;
+        baAfterVid.currentTime = syncTime;
+        baBeforeVid.muted = true;
+        baAfterVid.muted = false;
+        if (wasPlaying) {
+          baBeforeVid.play().catch(() => {});
+          baAfterVid.play().catch(() => {});
+        }
+      }
+    };
+
+    baModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setBaMode(btn.getAttribute("data-ba-mode")));
+    });
+
+    if (baInstantFlipBtn) {
+      baInstantFlipBtn.addEventListener("click", () => {
+        setBaMode(baMode === "after" ? "before" : "after");
+      });
+    }
+
+    if (baSyncPlayBtn) {
+      baSyncPlayBtn.addEventListener("click", () => {
+        const isPlaying = !baAfterVid.paused || !baBeforeVid.paused;
+        if (isPlaying) {
+          baBeforeVid.pause();
+          baAfterVid.pause();
+          baSyncPlayBtn.textContent = "▶ Reproducir / Pausar";
+        } else {
+          if (baMode === "after") {
+            baAfterVid.muted = false;
+            baAfterVid.play().catch(() => {});
+          } else if (baMode === "before") {
+            baBeforeVid.muted = false;
+            baBeforeVid.play().catch(() => {});
+          } else {
+            const t = baAfterVid.currentTime;
+            baBeforeVid.currentTime = t;
+            baBeforeVid.muted = true;
+            baAfterVid.muted = false;
+            baBeforeVid.play().catch(() => {});
+            baAfterVid.play().catch(() => {});
+          }
+          baSyncPlayBtn.textContent = "❚❚ Pausar comparación";
+        }
+      });
+    }
+  }
+
+  // Interactive Quick Quote Calculator (USD / COP -> WhatsApp)
+  const quoteRoot = document.getElementById("cotizador");
+  if (quoteRoot) {
+    const state = { qty: 8, tier: "premium", speed: "standard" };
+    const UNIT_USD = { esencial: 55, premium: 75, collage: 110 };
+    const TIER_LABELS = {
+      esencial: "Esencial & Retención",
+      premium: "Marca Personal Premium (Cobalt / UI)",
+      collage: "Documentary Collage / Agencia"
+    };
+    const COP_RATE = 4200;
+
+    const priceUsdEl = document.getElementById("quote-price-usd");
+    const priceCopEl = document.getElementById("quote-price-cop");
+    const breakdownEl = document.getElementById("quote-breakdown");
+    const discountBadgeEl = document.getElementById("quote-discount-badge");
+    const quoteWaBtn = document.getElementById("quote-wa-btn");
+
+    const updateQuote = () => {
+      const discount = state.qty >= 16 ? 0.22 : state.qty >= 12 ? 0.18 : state.qty >= 8 ? 0.14 : state.qty >= 4 ? 0.08 : 0;
+      const speedMult = state.speed === "express" ? 1.25 : 1.0;
+      const totalUsd = Math.round(state.qty * UNIT_USD[state.tier] * (1 - discount) * speedMult);
+      const totalCop = Math.round((totalUsd * COP_RATE) / 10000) * 10000;
+
+      if (priceUsdEl) priceUsdEl.textContent = `$${totalUsd.toLocaleString("en-US")} USD`;
+      if (priceCopEl) priceCopEl.textContent = `≈ $${totalCop.toLocaleString("es-CO")} COP`;
+      if (discountBadgeEl) {
+        discountBadgeEl.textContent =
+          discount > 0
+            ? `AHORRO POR VOLUMEN: -${Math.round(discount * 100)}% APLICADO`
+            : "PRECIO UNITARIO POR PIEZA";
+      }
+      const speedLabel = state.speed === "express" ? "Entrega Express 24h" : "Entrega 48–72h";
+      const summary = `${state.qty} ${state.qty === 1 ? "Reel" : "Reels"} · ${TIER_LABELS[state.tier]} · ${speedLabel}`;
+      if (breakdownEl) breakdownEl.textContent = summary;
+      if (quoteWaBtn) {
+        const msg = encodeURIComponent(
+          `Hola Oscar, coticé en tu portafolio: ${summary}. Estimado: $${totalUsd} USD (~$${totalCop.toLocaleString("es-CO")} COP). ¿Agendamos un brief de 15 min?`
+        );
+        quoteWaBtn.href = `${WHATSAPP_BASE}?text=${msg}`;
+      }
+    };
+
+    quoteRoot.querySelectorAll("[data-quote-group]").forEach((group) => {
+      const key = group.getAttribute("data-quote-group");
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".quote-pill");
+        if (!btn) return;
+        group.querySelectorAll(".quote-pill").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const val = btn.getAttribute("data-val");
+        state[key] = key === "qty" ? Number(val) : val;
+        updateQuote();
+      });
+    });
+
+    updateQuote();
+  }
 
   // Init
   renderBehanceProjects();
